@@ -22,10 +22,22 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
         // TODO 1: Tambahkan kolom 'role' pada properti $fillable
     ];
 
     // TODO 1: Tambahkan method relasi peminjaman() (One-to-Many ke model Peminjaman)
+    public function peminjaman()
+    {
+        return $this->hasManyThrough(
+            Peminjaman::class,
+            Anggota::class,
+            'email',
+            'anggota_id',
+            'email',
+            'id'
+        );
+    }
 
 
     /**
